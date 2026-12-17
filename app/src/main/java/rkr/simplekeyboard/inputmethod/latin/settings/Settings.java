@@ -293,7 +293,10 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
         return prefs.getInt(PREF_BOTTOM_OFFSET_PORTRAIT, DEFAULT_BOTTOM_OFFSET);
     }
 
-    public static final int DEFAULT_BOTTOM_OFFSET = 0;
+    // Lift the keyboard clear of the Android navigation/gesture area by
+    // default, so the bottom row (, . space) stays tappable. Adjustable
+    // in Appearance settings ("Bottom offset").
+    public static final int DEFAULT_BOTTOM_OFFSET = 120;
 
     public static int readKeyboardDefaultColor(final Context context) {
         final int[] keyboardThemeColors = context.getResources().getIntArray(R.array.keyboard_theme_colors);
