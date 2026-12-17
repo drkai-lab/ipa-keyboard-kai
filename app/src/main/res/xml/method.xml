@@ -23,6 +23,14 @@
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
         android:settingsActivity="rkr.simplekeyboard.inputmethod.latin.settings.SettingsActivity"
         android:supportsSwitchingToNextInputMethod="true">
+    <!-- A declared Japanese subtype so other keyboards' globe key and the
+         system IME switcher can cycle to this IME. -->
+    <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="IPA"
+        android:imeSubtypeLocale="ja_JP"
+        android:imeSubtypeLanguageTag="ja-JP"
+        android:imeSubtypeMode="keyboard"
+        android:isAsciiCapable="true" />
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:imeSubtypeMode="keyboard"
         android:isAsciiCapable="true" />
