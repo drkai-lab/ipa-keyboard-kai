@@ -31,7 +31,13 @@ def key(spec, more=None):
     # (ɸ would become a different symbol, hints turned into BFV etc.)
     attrs = f'latin:keySpec="{escape(spec, {chr(34): "&quot;"})}" latin:keyLabelFlags="preserveCase"'
     if more:
-        attrs += f' latin:moreKeys="{escape(more, {chr(34): "&quot;"})}"'
+        # moreKeys is a comma-separated list of key specs; a bare "|"
+        # would be read as the label/output separator and crash the
+        # keyboard build (empty label). Digraphs like pʰ stay one key.
+        digraphs = {"pʰ", "tʰ", "kʰ"}
+        tokens = [more] if more in digraphs else list(more)
+        esc = ",".join("\\" + t if t in ",\\|" else t for t in tokens)
+        attrs += f' latin:moreKeys="{escape(esc, {chr(34): "&quot;"})}"'
         # Gboard-style hint: the long-press neighbours, small, at the
         # top-right of the key next to the main label.
         attrs += f' latin:keyHintLabel="{escape(more, {chr(34): "&quot;"})}"'
@@ -73,7 +79,7 @@ rowkeys("rowkeys_ipa3b.xml", [
 
 # Symbols page
 rowkeys("rowkeys_ipa_symbols1.xml", [
-    ("/", "|‖"), ("[", "("), ("]", ")"), ("ˈ", "ˌ"), ("ˌ", "ˈ"),
+    ("/", "‖"), ("[", "("), ("]", ")"), ("ˈ", "ˌ"), ("ˌ", "ˈ"),
     ("ː", "ˑ"), ("ꜜ", "↘"), ("ꜛ", "↗"), (".", ","), ("?", "!"),
 ])
 combining = ["̥", "̬", "̃", "̟", "̠", "̩", "̯"]

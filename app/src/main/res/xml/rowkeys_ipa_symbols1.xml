@@ -11,7 +11,7 @@
      limitations under the License.
 -->
 <merge xmlns:latin="http://schemas.android.com/apk/res-auto">
-        <Key latin:keySpec="/" latin:keyLabelFlags="preserveCase" latin:moreKeys="|‖" latin:keyHintLabel="|‖" />
+        <Key latin:keySpec="/" latin:keyLabelFlags="preserveCase" latin:moreKeys="‖" latin:keyHintLabel="‖" />
         <Key latin:keySpec="[" latin:keyLabelFlags="preserveCase" latin:moreKeys="(" latin:keyHintLabel="(" />
         <Key latin:keySpec="]" latin:keyLabelFlags="preserveCase" latin:moreKeys=")" latin:keyHintLabel=")" />
         <Key latin:keySpec="ˈ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ˌ" latin:keyHintLabel="ˌ" />
@@ -19,6 +19,6 @@
         <Key latin:keySpec="ː" latin:keyLabelFlags="preserveCase" latin:moreKeys="ˑ" latin:keyHintLabel="ˑ" />
         <Key latin:keySpec="ꜜ" latin:keyLabelFlags="preserveCase" latin:moreKeys="↘" latin:keyHintLabel="↘" />
         <Key latin:keySpec="ꜛ" latin:keyLabelFlags="preserveCase" latin:moreKeys="↗" latin:keyHintLabel="↗" />
-        <Key latin:keySpec="." latin:keyLabelFlags="preserveCase" latin:moreKeys="," latin:keyHintLabel="," />
+        <Key latin:keySpec="." latin:keyLabelFlags="preserveCase" latin:moreKeys="\," latin:keyHintLabel="," />
         <Key latin:keySpec="?" latin:keyLabelFlags="preserveCase" latin:moreKeys="!" latin:keyHintLabel="!" />
 </merge>

@@ -290,6 +290,16 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
     }
 
     public static int readBottomOffsetPortrait(final SharedPreferences prefs) {
+        // One-time migration: installs that saved a smaller offset before
+        // 120px became the default get lifted clear of the nav area too.
+        if (!prefs.getBoolean("bottom_offset_migrated_120", false)) {
+            final int current = prefs.getInt(PREF_BOTTOM_OFFSET_PORTRAIT, 0);
+            prefs.edit()
+                    .putInt(PREF_BOTTOM_OFFSET_PORTRAIT,
+                            Math.max(current, DEFAULT_BOTTOM_OFFSET))
+                    .putBoolean("bottom_offset_migrated_120", true)
+                    .apply();
+        }
         return prefs.getInt(PREF_BOTTOM_OFFSET_PORTRAIT, DEFAULT_BOTTOM_OFFSET);
     }
 

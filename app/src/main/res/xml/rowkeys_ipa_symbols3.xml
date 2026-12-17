@@ -17,5 +17,5 @@
         <Key latin:keySpec="ʒ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʃ" latin:keyHintLabel="ʃ" />
         <Key latin:keySpec="f" latin:keyLabelFlags="preserveCase" latin:moreKeys="v" latin:keyHintLabel="v" />
         <Key latin:keySpec="v" latin:keyLabelFlags="preserveCase" latin:moreKeys="f" latin:keyHintLabel="f" />
-        <Key latin:keySpec="x" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɣχ" latin:keyHintLabel="ɣχ" />
+        <Key latin:keySpec="x" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɣ,χ" latin:keyHintLabel="ɣχ" />
 </merge>

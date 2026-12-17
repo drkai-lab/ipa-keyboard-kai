@@ -17,8 +17,8 @@
         <Key latin:keySpec="d" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɗ" latin:keyHintLabel="ɗ" />
         <Key latin:keySpec="k" latin:keyLabelFlags="preserveCase" latin:moreKeys="kʰ" latin:keyHintLabel="kʰ" />
         <Key latin:keySpec="ɡ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɢ" latin:keyHintLabel="ɢ" />
-        <Key latin:keySpec="ʔ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʕʡ" latin:keyHintLabel="ʕʡ" />
+        <Key latin:keySpec="ʔ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʕ,ʡ" latin:keyHintLabel="ʕʡ" />
         <Key latin:keySpec="m" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɱ" latin:keyHintLabel="ɱ" />
-        <Key latin:keySpec="n" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɲŋ" latin:keyHintLabel="ɲŋ" />
+        <Key latin:keySpec="n" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɲ,ŋ" latin:keyHintLabel="ɲŋ" />
         <Key latin:keySpec="ɴ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ŋ" latin:keyHintLabel="ŋ" />
 </merge>
