@@ -52,6 +52,14 @@ the debug key, so Android will warn about installing from an unknown source.
 That is expected for a sideloaded build; check the workflow run if you want
 to verify it matches the source.
 
+**Warning:** because this APK is not distributed through Google Play and is
+signed with a debug key, Android (Play Protect) may warn you during
+installation that this is a dangerous or harmful app and try to block it.
+That warning appears for sideloaded apps in general; it does not mean this
+app was found to do anything harmful. If you install it anyway, you do so
+at your own risk — the source is public and the release APK is built from
+it by GitHub Actions, so you can check exactly what you are installing.
+
 ## Build
 
 ```sh
@@ -104,6 +112,14 @@ QWERTY も第2サブタイプとして残してあります。APK は GitHub Act
 このソースからビルドし、デバッグキーで署名しています。提供元不明の
 アプリの警告が出ますが、サイドロードでは通常の挙動です。
 
+**注意:** この APK は Google Play 経由の配布ではなくデバッグキー署名のため、
+インストール時に Android（Play プロテクト）が「危険なアプリ」として警告し、
+ブロックしようとすることがあります。これはサイドロード全般に出る警告で、
+このアプリに有害な挙動が見つかったという意味ではありません。それでも
+インストールする場合は自己責任でお願いします。ソースは公開されており、
+リリース APK は GitHub Actions でそのソースからビルドされているので、
+中身は確認できます。
+
 ライセンスは上流と同じ Apache-2.0。IPA 配列と変更部分の著作権は
 AppWizz Kai（2026）、Simple Keyboard と AOSP LatinIME の著作権表示は
 ソース内にそのまま残してあります。[NOTICE](NOTICE) を参照してください。
@@ -139,7 +155,15 @@ AppWizz Kai（2026）、Simple Keyboard と AOSP LatinIME の著作権表示は
 系统语言为日语时默认就是 IPA 布局；否则在本键盘的语言设置里选择
 日本語 (IPA)。QWERTY 布局作为第二子类型保留。APK 由 GitHub Actions
 从本源码构建并以调试密钥签名，Android 会提示来源不明，这是侧载的正常
-现象。许可为 Apache-2.0，IPA 布局与修改部分的版权归 AppWizz Kai
+现象。
+
+**注意：** 由于本 APK 并非通过 Google Play 分发，且使用调试密钥签名，
+安装时 Android（Play 保护机制）可能会警告这是危险应用并试图阻止安装。
+这是侧载应用普遍会出现的警告，并不意味着本应用被发现有任何有害行为。
+如仍要安装，请自行承担风险——源码是公开的，发布版 APK 由 GitHub Actions
+从该源码构建，你可以核查自己安装的到底是什么。
+
+许可为 Apache-2.0，IPA 布局与修改部分的版权归 AppWizz Kai
 （2026），上游的版权声明保留在源码中，见 [NOTICE](NOTICE)。
 
 ---
@@ -173,7 +197,15 @@ AppWizz Kai（2026）、Simple Keyboard と AOSP LatinIME の著作権表示は
 系統語言為日語時預設就是 IPA 佈局；否則在本鍵盤的語言設定裡選擇
 日本語 (IPA)。QWERTY 佈局作為第二子類型保留。APK 由 GitHub Actions
 從本原始碼建置並以除錯金鑰簽署，Android 會提示來源不明，這是側載的正常
-現象。授權為 Apache-2.0，IPA 佈局與修改部分的版權歸 AppWizz Kai
+現象。
+
+**注意：** 由於本 APK 並非透過 Google Play 分發，且使用除錯金鑰簽署，
+安裝時 Android（Play 保護機制）可能會警告這是危險應用程式並試圖阻止安裝。
+這是側載應用程式普遍會出現的警告，並不意味著本應用程式被發現有任何有害
+行為。如仍要安裝，請自行承擔風險——原始碼是公開的，發布版 APK 由
+GitHub Actions 從該原始碼建置，你可以核查自己安裝的到底是什麼。
+
+授權為 Apache-2.0，IPA 佈局與修改部分的版權歸 AppWizz Kai
 （2026），上游的版權聲明保留在原始碼中，見 [NOTICE](NOTICE)。
 
 ---
@@ -218,7 +250,18 @@ atur IPA menjadi lalai; jika tidak, pilih 日本語 (IPA) dalam tetapan
 bahasa papan kekunci ini. Susun atur QWERTY kekal sebagai subjenis
 kedua. APK dibina oleh GitHub Actions daripada sumber ini dan
 ditandatangani dengan kunci nyahpepijat, jadi Android akan memberi amaran
-sumber tidak diketahui — itu biasa untuk pemasangan sisi. Lesen
+sumber tidak diketahui — itu biasa untuk pemasangan sisi.
+
+**Amaran:** kerana APK ini tidak diedarkan melalui Google Play dan
+ditandatangani dengan kunci nyahpepijat, Android (Play Protect) mungkin
+memberi amaran semasa pemasangan bahawa ini aplikasi berbahaya dan cuba
+menyekatnya. Amaran itu muncul untuk aplikasi pemasangan sisi secara
+umum; ia tidak bermakna aplikasi ini didapati melakukan sesuatu yang
+berbahaya. Jika anda tetap memasangnya, ia atas risiko anda sendiri —
+sumbernya terbuka dan APK keluaran dibina daripadanya oleh GitHub
+Actions, jadi anda boleh menyemak apa sebenarnya yang anda pasang.
+
+Lesen
 Apache-2.0; hak cipta susun atur IPA dan perubahan ialah AppWizz Kai
 (2026), notis hak cipta huluan kekal dalam sumber. Lihat [NOTICE](NOTICE).
 
@@ -263,6 +306,17 @@ default; jika tidak, pilih 日本語 (IPA) di pengaturan bahasa keyboard
 ini. Tata letak QWERTY tetap ada sebagai subtipe kedua. APK dibangun oleh
 GitHub Actions dari sumber ini dan ditandatangani dengan kunci debug, jadi
 Android akan memperingatkan sumber tidak dikenal — itu wajar untuk
-sideload. Lisensi Apache-2.0; hak cipta tata letak IPA dan perubahan
+sideload.
+
+**Peringatan:** karena APK ini tidak didistribusikan melalui Google Play
+dan ditandatangani dengan kunci debug, Android (Play Protect) mungkin
+memperingatkan saat pemasangan bahwa ini aplikasi berbahaya dan mencoba
+memblokirnya. Peringatan itu muncul untuk aplikasi sideload pada umumnya;
+itu tidak berarti aplikasi ini ditemukan melakukan hal yang berbahaya.
+Jika Anda tetap memasangnya, itu atas risiko Anda sendiri — sumbernya
+terbuka dan APK rilis dibangun darinya oleh GitHub Actions, jadi Anda
+bisa memeriksa apa sebenarnya yang Anda pasang.
+
+Lisensi Apache-2.0; hak cipta tata letak IPA dan perubahan
 adalah AppWizz Kai (2026), pemberitahuan hak cipta upstream tetap ada di
 sumber. Lihat [NOTICE](NOTICE).
