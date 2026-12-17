@@ -28,7 +28,6 @@
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="IPA"
         android:imeSubtypeLocale="ja_JP"
-        android:imeSubtypeLanguageTag="ja-JP"
         android:imeSubtypeMode="keyboard"
         android:isAsciiCapable="true" />
     <subtype android:icon="@drawable/ic_ime_switcher"
