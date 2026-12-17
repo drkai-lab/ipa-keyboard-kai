@@ -35,6 +35,7 @@ import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 
 import rkr.simplekeyboard.inputmethod.R;
+import rkr.simplekeyboard.inputmethod.latin.utils.CrashLog;
 import rkr.simplekeyboard.inputmethod.latin.utils.FragmentUtils;
 
 public class SettingsActivity extends PreferenceActivity {
@@ -94,6 +95,31 @@ public class SettingsActivity extends PreferenceActivity {
     @Override
     protected void onCreate(final Bundle savedState) {
         super.onCreate(savedState);
+        CrashLog.install(this);
+        final String crash = CrashLog.read(this);
+        if (crash != null) {
+            final android.widget.TextView text = new android.widget.TextView(this);
+            text.setText(crash);
+            text.setTextSize(11);
+            final android.widget.ScrollView scroll =
+                    new android.widget.ScrollView(this);
+            scroll.addView(text);
+            new AlertDialog.Builder(this)
+                    .setTitle("Last crash / 前回のクラッシュ")
+                    .setView(scroll)
+                    .setPositiveButton("Copy / コピー", (d, w) -> {
+                        final android.content.ClipboardManager clipboard =
+                                (android.content.ClipboardManager)
+                                        getSystemService(Context.CLIPBOARD_SERVICE);
+                        if (clipboard != null) {
+                            clipboard.setPrimaryClip(
+                                    android.content.ClipData.newPlainText("crash", crash));
+                        }
+                    })
+                    .setNegativeButton("Clear / 消去", (d, w) -> CrashLog.clear(this))
+                    .setNeutralButton(android.R.string.ok, null)
+                    .show();
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             final View container = (View) getListView().getParent().getParent();

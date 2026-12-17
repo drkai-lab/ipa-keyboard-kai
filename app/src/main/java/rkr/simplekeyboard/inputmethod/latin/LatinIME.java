@@ -46,10 +46,13 @@ import android.view.ViewGroup.LayoutParams;
 import android.view.Window;
 import android.view.WindowInsetsController;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.view.WindowManager;
 
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
@@ -68,6 +71,7 @@ import rkr.simplekeyboard.inputmethod.latin.inputlogic.InputLogic;
 import rkr.simplekeyboard.inputmethod.latin.settings.Settings;
 import rkr.simplekeyboard.inputmethod.latin.settings.SettingsActivity;
 import rkr.simplekeyboard.inputmethod.latin.settings.SettingsValues;
+import rkr.simplekeyboard.inputmethod.latin.utils.CrashLog;
 import rkr.simplekeyboard.inputmethod.latin.utils.ApplicationUtils;
 import rkr.simplekeyboard.inputmethod.latin.utils.LeakGuardHandlerWrapper;
 import rkr.simplekeyboard.inputmethod.latin.utils.ResourceUtils;
@@ -252,6 +256,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     public void onCreate() {
+        CrashLog.install(this);
         Settings.init(this);
         DebugFlags.init(PreferenceManagerCompat.getDeviceSharedPreferences(this));
         RichInputMethodManager.init(this);
@@ -640,15 +645,43 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     }
 
     private boolean showInputMethodPicker() {
-        // Space long-press: show the system IME/language picker, like
-        // other keyboards. The upstream subtype dialog silently returns
-        // null when it counts fewer than two enabled subtypes.
+        // Space long-press: language/IME switch menu, like other
+        // keyboards. Built directly from the enabled IME list because
+        // both the upstream subtype dialog and the system picker call
+        // could silently show nothing on the test device.
         final InputMethodManager imm = (InputMethodManager)
                 getSystemService(INPUT_METHOD_SERVICE);
-        if (imm == null) {
+        if (imm == null || mKeyboardSwitcher.getMainKeyboardView() == null) {
             return false;
         }
-        imm.showInputMethodPicker();
+        final List<InputMethodInfo> imes = imm.getEnabledInputMethodList();
+        if (imes == null || imes.isEmpty()) {
+            return false;
+        }
+        final CharSequence[] names = new CharSequence[imes.size()];
+        for (int i = 0; i < imes.size(); i++) {
+            names[i] = imes.get(i).loadLabel(getPackageManager());
+        }
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.change_keyboard)
+                .setItems(names, (d, which) -> {
+                    final String id = imes.get(which).getId();
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        switchInputMethod(id);
+                    } else {
+                        imm.showInputMethodPicker();
+                    }
+                })
+                .create();
+        final Window window = dialog.getWindow();
+        if (window != null) {
+            final WindowManager.LayoutParams lp = window.getAttributes();
+            lp.token = mKeyboardSwitcher.getMainKeyboardView().getWindowToken();
+            lp.type = WindowManager.LayoutParams.TYPE_APPLICATION_ATTACHED_DIALOG;
+            window.setAttributes(lp);
+            window.addFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+        }
+        dialog.show();
         return true;
     }
 
