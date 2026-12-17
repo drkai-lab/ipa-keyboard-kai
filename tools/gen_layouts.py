@@ -67,8 +67,8 @@ rowkeys("rowkeys_ipa3.xml", [
 ])
 # Row 3b extras used in the 10-key variant row: approximants + palatalisation
 rowkeys("rowkeys_ipa3b.xml", [
-    ("ɾ", "rl"), ("w", "ʍ"), ("j", "ʝ"), ("ʲ", "ʰ"), ("ʷ", "ˠ"),
-    ("ɰ", "ɣ"), ("ɥ", "y"),
+    (",", None), ("ɾ", "rl"), ("w", "ʍ"), ("j", "ʝ"), ("ʲ", "ʰ"),
+    ("ʷ", "ˠ"), ("ɰ", "ɣ"), ("ɥ", "y"), (".", None),
 ])
 
 # Symbols page
@@ -98,7 +98,7 @@ rowkeys("rowkeys_ipa_symbols3.xml", [
         <Key latin:keyStyle="deleteKeyStyle" latin:keyXPos="86%p" latin:keyWidth="14%p" />
     </Row>
     <Row latin:keyWidth="10%p">
-        <include latin:keyXPos="15%p" latin:keyboardLayout="@xml/rowkeys_ipa3b" />
+        <include latin:keyXPos="5%p" latin:keyboardLayout="@xml/rowkeys_ipa3b" />
     </Row>
 </merge>
 """, encoding="utf-8")
@@ -152,11 +152,13 @@ print("layouts written")
 # Bottom row: wide comma/period keys, clear of the Android nav area
 (XML / "row_ipa4.xml").write_text(HEADER + """<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
     <Row latin:keyWidth="10%p">
-        <Key latin:keyStyle="toSymbolKeyStyle" latin:keyWidth="15%p" />
-        <Key latin:keySpec="," latin:keyWidth="13%p" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keyStyle="toSymbolKeyStyle" latin:keyWidth="18%p" />
         <include latin:keyboardLayout="@xml/key_space_5kw" />
-        <Key latin:keySpec="." latin:keyWidth="13%p" latin:keyLabelFlags="preserveCase" />
         <Key latin:keyStyle="enterKeyStyle" latin:keyWidth="fillRight" />
+    </Row>
+    <!-- spacer: keeps the bottom row clear of the Android nav/gesture area -->
+    <Row latin:rowHeight="6%p">
+        <Key latin:keySpec=" " latin:keyWidth="100%p" latin:backgroundType="functional" />
     </Row>
 </merge>
 """, encoding="utf-8")
