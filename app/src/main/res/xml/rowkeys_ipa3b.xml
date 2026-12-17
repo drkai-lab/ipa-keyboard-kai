@@ -11,11 +11,11 @@
      limitations under the License.
 -->
 <merge xmlns:latin="http://schemas.android.com/apk/res-auto">
-        <Key latin:keySpec="ɾ" latin:moreKeys="rɹl" />
-        <Key latin:keySpec="w" latin:moreKeys="ʍ" />
-        <Key latin:keySpec="j" latin:moreKeys="ʝ" />
-        <Key latin:keySpec="ʲ" />
-        <Key latin:keySpec="ʷ" />
-        <Key latin:keySpec="ɰ" />
-        <Key latin:keySpec="ɥ" />
+        <Key latin:keySpec="ɾ" latin:moreKeys="rl" latin:keyHintLabel="rl" />
+        <Key latin:keySpec="w" latin:moreKeys="ʍ" latin:keyHintLabel="ʍ" />
+        <Key latin:keySpec="j" latin:moreKeys="ʝ" latin:keyHintLabel="ʝ" />
+        <Key latin:keySpec="ʲ" latin:moreKeys="ʰ" latin:keyHintLabel="ʰ" />
+        <Key latin:keySpec="ʷ" latin:moreKeys="ˠ" latin:keyHintLabel="ˠ" />
+        <Key latin:keySpec="ɰ" latin:moreKeys="ɣ" latin:keyHintLabel="ɣ" />
+        <Key latin:keySpec="ɥ" latin:moreKeys="y" latin:keyHintLabel="y" />
 </merge>

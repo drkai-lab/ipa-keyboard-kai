@@ -30,6 +30,9 @@ def key(spec, more=None):
     attrs = f'latin:keySpec="{escape(spec, {chr(34): "&quot;"})}"'
     if more:
         attrs += f' latin:moreKeys="{escape(more, {chr(34): "&quot;"})}"'
+        # Gboard-style hint: the long-press neighbours, small, at the
+        # top-right of the key next to the main label.
+        attrs += f' latin:keyHintLabel="{escape(more, {chr(34): "&quot;"})}"'
     return f"        <Key {attrs} />"
 
 
@@ -46,38 +49,38 @@ def rowkeys(name, keys):
 
 # Main page, row 1: plosives, glottal stop, nasals
 rowkeys("rowkeys_ipa1.xml", [
-    ("p", "pʰ"), ("b", None), ("t", "tʰ"), ("d", None), ("k", "kʰ"),
-    ("ɡ", "ɢ"), ("ʔ", None), ("m", "ɱ"), ("n", "ɲŋ"), ("ɴ", "ŋ"),
+    ("p", "pʰ"), ("b", "ɓ"), ("t", "tʰ"), ("d", "ɗ"), ("k", "kʰ"),
+    ("ɡ", "ɢ"), ("ʔ", "ʕʡ"), ("m", "ɱ"), ("n", "ɲŋ"), ("ɴ", "ŋ"),
 ])
 # Row 2: fricatives, affricates, h
 rowkeys("rowkeys_ipa2.xml", [
-    ("ɸ", "βfv"), ("s", "ʃʒθð"), ("z", None), ("ɕ", "ʑ"), ("ʑ", None),
-    ("tɕ|tɕ", None), ("dʑ|dʑ", None), ("ts|ts", None), ("dz|dz", None),
-    ("h", "ɦçxɣ"),
+    ("ɸ", "βfv"), ("s", "ʃʒθ"), ("z", "ʒð"), ("ɕ", "ʑʃ"), ("ʑ", "ʒ"),
+    ("tɕ|tɕ", "ʧ"), ("dʑ|dʑ", "ʤ"), ("ts|ts", "ʦ"), ("dz|dz", "ʣ"),
+    ("h", "ɦçx"),
 ])
 # Row 3 (7 keys between shift/delete slots): vowels and prosody
 rowkeys("rowkeys_ipa3.xml", [
-    ("a", "ɐäɑɒæ"), ("i", "ɪyʏ"), ("ɯ", "uʊ"), ("e", "ɛɜə"),
-    ("o", "ɔøœ"), ("ː", "ˑ"), ("ꜜ", "ꜛˈˌ"),
+    ("a", "ɐɑæ"), ("i", "ɪy"), ("ɯ", "uʊ"), ("e", "ɛə"),
+    ("o", "ɔø"), ("ː", "ˑ"), ("ꜜ", "ꜛˈˌ"),
 ])
 # Row 3b extras used in the 10-key variant row: approximants + palatalisation
 rowkeys("rowkeys_ipa3b.xml", [
-    ("ɾ", "rɹl"), ("w", "ʍ"), ("j", "ʝ"), ("ʲ", None), ("ʷ", None),
-    ("ɰ", None), ("ɥ", None),
+    ("ɾ", "rl"), ("w", "ʍ"), ("j", "ʝ"), ("ʲ", "ʰ"), ("ʷ", "ˠ"),
+    ("ɰ", "ɣ"), ("ɥ", "y"),
 ])
 
 # Symbols page
 rowkeys("rowkeys_ipa_symbols1.xml", [
-    ("/", "|‖"), ("[", None), ("]", None), ("ˈ", "ˌ"), ("ˌ", None),
-    ("ː", "ˑ"), ("ꜜ", None), ("ꜛ", None), (".", None), ("?", None),
+    ("/", "|‖"), ("[", "("), ("]", ")"), ("ˈ", "ˌ"), ("ˌ", "ˈ"),
+    ("ː", "ˑ"), ("ꜜ", "↘"), ("ꜛ", "↗"), (".", ","), ("?", "!"),
 ])
 combining = ["̥", "̬", "̃", "̟", "̠", "̩", "̯"]
 rowkeys("rowkeys_ipa_symbols2.xml",
         [(f"◌{c}|{c}", None) for c in combining]
         + [("ʰ", None), ("ʲ", None), ("ʷ", None)])
 rowkeys("rowkeys_ipa_symbols3.xml", [
-    ("θ", None), ("ð", None), ("ʃ", None), ("ʒ", None), ("f", None),
-    ("v", None), ("x", None),
+    ("θ", "ð"), ("ð", "θ"), ("ʃ", "ʒ"), ("ʒ", "ʃ"), ("f", "v"),
+    ("v", "f"), ("x", "ɣχ"),
 ])
 
 (XML / "rows_ipa.xml").write_text(HEADER + """<merge xmlns:latin="http://schemas.android.com/apk/res-auto">

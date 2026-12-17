@@ -24,7 +24,7 @@ p  b  t  d  k  ɡ  ʔ  m  n  ɴ
 ?123  ,  [ space ]  .  ⏎
 ```
 
-Long-press gives the neighbours: `ɸ`→β f v, `s`→ʃ ʒ θ ð, `h`→ɦ ç x ɣ,
+Each key shows its long-press neighbours as a small hint at the top-right, Gboard-style. Long-press gives them: `ɸ`→β f v, `s`→ʃ ʒ θ ð, `h`→ɦ ç x ɣ,
 `a`→ɐ ä ɑ ɒ æ, `i`→ɪ y ʏ, `ɯ`→u ʊ, `e`→ɛ ɜ ə, `o`→ɔ ø œ, `ː`→ˑ,
 `ꜜ`→ꜛ ˈ ˌ, and so on. The symbols page (`?123`) has `/ [ ] ˈ ˌ ː ꜜ ꜛ`,
 combining diacritics (◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯), ʰ ʲ ʷ, and θ ð ʃ ʒ f v x.
@@ -76,7 +76,7 @@ IPA（国際音声記号）を打つための Android キーボードで、配�
 アイデンティティです。ネットワーク権限なし、広告なし、追跡なし。
 権限は上流と同じくバイブレーションのみです。
 
-長押しで近くの音が出ます（`ɸ`→β f v、`s`→ʃ ʒ θ ð、`h`→ɦ ç x ɣ、
+各キーの右上に、長押しで出る近くの音を小さく表示しています（Gboard式）。長押しでその音が出ます（`ɸ`→β f v、`s`→ʃ ʒ θ ð、`h`→ɦ ç x ɣ、
 母音の異音、`ː`→ˑ、`ꜜ`→ꜛ ˈ ˌ など）。記号画面（`?123`）には
 `/ [ ] ˈ ˌ ː ꜜ ꜛ`、結合補助記号（◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯）、ʰ ʲ ʷ、
 θ ð ʃ ʒ f v x があります。
