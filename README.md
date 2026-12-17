@@ -1,9 +1,36 @@
 # IPA Keyboard Kai
 
 An Android keyboard for typing IPA (the International Phonetic Alphabet),
-arranged for Japanese first. The main page puts the sounds of Japanese where
-your thumbs expect them, grouped by how they are made; foreign sounds,
-diacritics, and brackets live on the symbols page and on long-press.
+arranged for Japanese first.
+
+It started with a video about runes. The presenter was explaining how the
+letters were pronounced, and at some point apologised that they couldn't
+write the pronunciation properly — the keyboard just doesn't have those
+symbols. That stuck with me. Phonetic transcription shouldn't be something
+you give up on because of your keyboard, so I asked Muse to build one that
+can, and this is what came out of it.
+
+The main page puts the sounds of Japanese where your thumbs expect them,
+grouped by how they are made. Foreign sounds, diacritics, and brackets live
+on the symbols page and on long-press. Each key shows its long-press
+neighbours as a small hint at the top-right, the way Gboard does it:
+`ɸ` gives β f v, `s` gives ʃ ʒ θ, `a` gives ɐ ɑ æ, and so on.
+
+```
+p  b  t  d  k  ɡ  ʔ  m  n  ɴ
+ɸ  s  z  ɕ  ʑ  tɕ dʑ ts dz h
+⇧  a  i  ɯ  e  o  ː  ꜜ  ⌫
+,  ɾ  w  j  ʲ  ʷ  ɰ  ɥ  .
+?123   [ space ]   ⏎
+```
+
+The symbols page (`?123`) has `/ [ ] ˈ ˌ ː ꜜ ꜛ`, combining diacritics
+(◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯), ʰ ʲ ʷ, and θ ð ʃ ʒ f v x. Long-pressing the space
+bar opens the language/IME switch menu, like other keyboards.
+
+It pairs with [ipayomi](https://github.com/drkai-lab/ipayomi), which reads
+IPA aloud in an AquesTalk voice: type `/kʲoː wa iː teŋki da ne/` here, hear
+it there.
 
 This is a fork of [Simple Keyboard](https://github.com/rkkr/simple-keyboard)
 by Raimondas Rimkus, itself based on AOSP LatinIME. The engine — key
@@ -11,27 +38,6 @@ rendering, popups, themes, settings — is theirs, under Apache-2.0. What is
 new here is the IPA layout, the Japanese subtype that selects it by default,
 and the app identity. No network permission, no ads, no tracking; the only
 permission is Vibrate, same as upstream.
-
-## The layout
-
-Main page:
-
-```
-p  b  t  d  k  ɡ  ʔ  m  n  ɴ
-ɸ  s  z  ɕ  ʑ  tɕ dʑ ts dz h
-⇧  a  i  ɯ  e  o  ː  ꜜ  ⌫
-   ɾ  w  j  ʲ  ʷ  ɰ  ɥ
-?123  ,  [ space ]  .  ⏎
-```
-
-Each key shows its long-press neighbours as a small hint at the top-right, Gboard-style. Long-press gives them: `ɸ`→β f v, `s`→ʃ ʒ θ ð, `h`→ɦ ç x ɣ,
-`a`→ɐ ä ɑ ɒ æ, `i`→ɪ y ʏ, `ɯ`→u ʊ, `e`→ɛ ɜ ə, `o`→ɔ ø œ, `ː`→ˑ,
-`ꜜ`→ꜛ ˈ ˌ, and so on. The symbols page (`?123`) has `/ [ ] ˈ ˌ ː ꜜ ꜛ`,
-combining diacritics (◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯), ʰ ʲ ʷ, and θ ð ʃ ʒ f v x.
-
-It pairs with [ipayomi](https://github.com/drkai-lab/ipayomi), which reads
-IPA aloud in an AquesTalk voice: type `/kʲoː wa iː teŋki da ne/` here, hear
-it there.
 
 ## Install
 
@@ -66,8 +72,23 @@ copyright notices in the source. See [NOTICE](NOTICE).
 ## 日本語
 
 IPA（国際音声記号）を打つための Android キーボードで、配列は日本語優先です。
+
+きっかけはルーン文字の解説動画でした。解説者が文字の発音を説明していて、
+「キーボードの都合で発音表記ができない」と断っていたのが引っかかって。
+発音を書くことをキーボードのせいで諦めるのは違うだろうと思い、Muse に
+作らせたのがこれです。
+
 メイン画面には日本語の音を調音の仕方ごとに並べ、外来音・補助記号・括弧は
-記号画面と長押しに置きました。
+記号画面と長押しに置きました。各キーの右上には長押しで出る近くの音を
+小さく表示しています（Gboard式）。`ɸ` なら β f v、`s` なら ʃ ʒ θ、
+`a` なら ɐ ɑ æ といった具合です。記号画面（`?123`）には
+`/ [ ] ˈ ˌ ː ꜜ ꜛ`、結合補助記号（◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯）、ʰ ʲ ʷ、
+θ ð ʃ ʒ f v x があります。スペース長押しで言語・IME切り替えメニューが
+出ます。
+
+IPA を AquesTalk の声で読み上げる [ipayomi](https://github.com/drkai-lab/ipayomi)
+と組み合わせる想定です。ここで `/kʲoː wa iː teŋki da ne/` と打って、
+向こうで聞く、という使い方です。
 
 土台は Raimondas Rimkus 氏の [Simple Keyboard](https://github.com/rkkr/simple-keyboard)
 （AOSP LatinIME ベース）のフォークです。キー描画・ポップアップ・テーマ・
@@ -75,15 +96,6 @@ IPA（国際音声記号）を打つための Android キーボードで、配�
 作ったのは IPA 配列、日本語でそれを既定にするサブタイプ、アプリの
 アイデンティティです。ネットワーク権限なし、広告なし、追跡なし。
 権限は上流と同じくバイブレーションのみです。
-
-各キーの右上に、長押しで出る近くの音を小さく表示しています（Gboard式）。長押しでその音が出ます（`ɸ`→β f v、`s`→ʃ ʒ θ ð、`h`→ɦ ç x ɣ、
-母音の異音、`ː`→ˑ、`ꜜ`→ꜛ ˈ ˌ など）。記号画面（`?123`）には
-`/ [ ] ˈ ˌ ː ꜜ ꜛ`、結合補助記号（◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯）、ʰ ʲ ʷ、
-θ ð ʃ ʒ f v x があります。
-
-IPA を AquesTalk の声で読み上げる [ipayomi](https://github.com/drkai-lab/ipayomi)
-と組み合わせる想定です。ここで `/kʲoː wa iː teŋki da ne/` と打って、
-向こうで聞く、という使い方です。
 
 インストールは [Releases](../../releases) の APK から。入れたら
 設定→システム→言語と入力→画面キーボード で「IPA Keyboard Kai」を
@@ -95,3 +107,162 @@ QWERTY も第2サブタイプとして残してあります。APK は GitHub Act
 ライセンスは上流と同じ Apache-2.0。IPA 配列と変更部分の著作権は
 AppWizz Kai（2026）、Simple Keyboard と AOSP LatinIME の著作権表示は
 ソース内にそのまま残してあります。[NOTICE](NOTICE) を参照してください。
+
+---
+
+## 简体中文
+
+一款用于输入 IPA（国际音标）的 Android 键盘，布局以日语为先。
+
+起因是一个讲卢恩字母的视频。讲解者说到字母的发音时，提了一句因为键盘上
+没有这些符号，没办法把发音标注出来。这句话让我一直惦记着——写发音不该
+因为键盘而放弃，于是我让 Muse 做了一个能写的键盘，就是这个。
+
+主页面按发音方式排列日语的音；外来音、附加符号和括号放在符号页和长按里。
+每个键的右上角会像 Gboard 那样小字标出长按出现的相近音：`ɸ` 是 β f v，
+`s` 是 ʃ ʒ θ，`a` 是 ɐ ɑ æ。符号页（`?123`）有 `/ [ ] ˈ ˌ ː ꜜ ꜛ`、
+组合附加符号（◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯）、ʰ ʲ ʷ 和 θ ð ʃ ʒ f v x。
+长按空格会打开语言／输入法切换菜单，和其他键盘一样。
+
+它可以和 [ipayomi](https://github.com/drkai-lab/ipayomi) 搭配使用，
+后者能用 AquesTalk 的声音朗读 IPA：在这里输入 `/kʲoː wa iː teŋki da ne/`，
+在那边听。
+
+本项目是 Raimondas Rimkus 的 [Simple Keyboard](https://github.com/rkkr/simple-keyboard)
+（基于 AOSP LatinIME）的分支。按键渲染、弹窗、主题、设置等引擎是上游的，
+采用 Apache-2.0 许可。这里新增的是 IPA 布局、默认选中它的日语子类型，
+以及应用本身的标识。没有网络权限、没有广告、没有跟踪；唯一的权限和上游
+一样是振动。
+
+安装：从 [Releases](../../releases) 下载 APK 安装，然后在
+设置→系统→语言和输入法→屏幕键盘 中启用「IPA Keyboard Kai」。
+系统语言为日语时默认就是 IPA 布局；否则在本键盘的语言设置里选择
+日本語 (IPA)。QWERTY 布局作为第二子类型保留。APK 由 GitHub Actions
+从本源码构建并以调试密钥签名，Android 会提示来源不明，这是侧载的正常
+现象。许可为 Apache-2.0，IPA 布局与修改部分的版权归 AppWizz Kai
+（2026），上游的版权声明保留在源码中，见 [NOTICE](NOTICE)。
+
+---
+
+## 繁體中文
+
+一款用於輸入 IPA（國際音標）的 Android 鍵盤，佈局以日語為先。
+
+起因是一個講盧恩字母的影片。講解者說到字母的發音時，提了一句因為鍵盤上
+沒有這些符號，沒辦法把發音標註出來。這句話讓我一直惦記著——寫發音不該
+因為鍵盤而放棄，於是我讓 Muse 做了一個能寫的鍵盤，就是這個。
+
+主頁面按發音方式排列日語的音；外來音、附加符號和括號放在符號頁和長按裡。
+每個鍵的右上角會像 Gboard 那樣小字標出長按出現的相近音：`ɸ` 是 β f v，
+`s` 是 ʃ ʒ θ，`a` 是 ɐ ɑ æ。符號頁（`?123`）有 `/ [ ] ˈ ˌ ː ꜜ ꜛ`、
+組合附加符號（◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯）、ʰ ʲ ʷ 和 θ ð ʃ ʒ f v x。
+長按空白鍵會打開語言／輸入法切換選單，和其他鍵盤一樣。
+
+它可以和 [ipayomi](https://github.com/drkai-lab/ipayomi) 搭配使用，
+後者能用 AquesTalk 的聲音朗讀 IPA：在這裡輸入 `/kʲoː wa iː teŋki da ne/`，
+在那邊聽。
+
+本專案是 Raimondas Rimkus 的 [Simple Keyboard](https://github.com/rkkr/simple-keyboard)
+（基於 AOSP LatinIME）的分支。按鍵渲染、彈窗、主題、設定等引擎是上游的，
+採用 Apache-2.0 授權。這裡新增的是 IPA 佈局、預設選中它的日語子類型，
+以及應用本身的標識。沒有網路權限、沒有廣告、沒有追蹤；唯一的權限和上游
+一樣是震動。
+
+安裝：從 [Releases](../../releases) 下載 APK 安裝，然後在
+設定→系統→語言與輸入法→螢幕鍵盤 中啟用「IPA Keyboard Kai」。
+系統語言為日語時預設就是 IPA 佈局；否則在本鍵盤的語言設定裡選擇
+日本語 (IPA)。QWERTY 佈局作為第二子類型保留。APK 由 GitHub Actions
+從本原始碼建置並以除錯金鑰簽署，Android 會提示來源不明，這是側載的正常
+現象。授權為 Apache-2.0，IPA 佈局與修改部分的版權歸 AppWizz Kai
+（2026），上游的版權聲明保留在原始碼中，見 [NOTICE](NOTICE)。
+
+---
+
+## Bahasa Melayu
+
+Papan kekunci Android untuk menaip IPA (Abjad Fonetik Antarabangsa),
+disusun dengan bahasa Jepun didahulukan.
+
+Ia bermula dengan sebuah video tentang huruf rune. Penyampainya sedang
+menerangkan sebutan huruf-huruf itu, dan pada satu ketika meminta maaf
+kerana tidak dapat menulis sebutannya dengan betul — papan kekunci memang
+tiada simbol-simbol tersebut. Ayat itu melekat di fikiran saya. Menulis
+sebutan tidak sepatutnya terpaksa ditinggalkan hanya kerana papan kekunci,
+jadi saya minta Muse membina satu yang boleh, dan inilah hasilnya.
+
+Halaman utama menyusun bunyi bahasa Jepun mengikut cara bunyi itu
+dihasilkan. Bunyi asing, diakritik dan kurungan diletakkan pada halaman
+simbol dan tekan lama. Setiap kekunci menunjukkan bunyi jiran tekan
+lamanya sebagai petunjuk kecil di penjuru kanan atas, seperti Gboard:
+`ɸ` memberi β f v, `s` memberi ʃ ʒ θ, `a` memberi ɐ ɑ æ. Halaman simbol
+(`?123`) mempunyai `/ [ ] ˈ ˌ ː ꜜ ꜛ`, diakritik gabungan
+(◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯), ʰ ʲ ʷ, dan θ ð ʃ ʒ f v x. Tekan lama bar ruang
+membuka menu pertukaran bahasa/IME, seperti papan kekunci lain.
+
+Ia berpasangan dengan [ipayomi](https://github.com/drkai-lab/ipayomi),
+yang membaca IPA dengan suara AquesTalk: taip `/kʲoː wa iː teŋki da ne/`
+di sini, dengar di sana.
+
+Ini ialah fork [Simple Keyboard](https://github.com/rkkr/simple-keyboard)
+oleh Raimondas Rimkus, yang berasaskan AOSP LatinIME. Enjinnya —
+pemaparan kekunci, pop timbul, tema, tetapan — adalah milik mereka di
+bawah Apache-2.0. Yang baharu di sini ialah susun atur IPA, subjenis
+Jepun yang memilihnya secara lalai, dan identiti aplikasi. Tiada
+kebenaran rangkaian, tiada iklan, tiada penjejakan; satu-satunya
+kebenaran ialah Getaran, sama seperti huluan.
+
+Pemasangan: muat turun APK daripada [Releases](../../releases), pasang,
+kemudian aktifkan "IPA Keyboard Kai" di Tetapan → Sistem → Bahasa &
+input → Papan kekunci pada skrin. Jika bahasa sistem ialah Jepun, susun
+atur IPA menjadi lalai; jika tidak, pilih 日本語 (IPA) dalam tetapan
+bahasa papan kekunci ini. Susun atur QWERTY kekal sebagai subjenis
+kedua. APK dibina oleh GitHub Actions daripada sumber ini dan
+ditandatangani dengan kunci nyahpepijat, jadi Android akan memberi amaran
+sumber tidak diketahui — itu biasa untuk pemasangan sisi. Lesen
+Apache-2.0; hak cipta susun atur IPA dan perubahan ialah AppWizz Kai
+(2026), notis hak cipta huluan kekal dalam sumber. Lihat [NOTICE](NOTICE).
+
+---
+
+## Bahasa Indonesia
+
+Keyboard Android untuk mengetik IPA (Alfabet Fonetik Internasional),
+disusun dengan bahasa Jepang didahulukan.
+
+Awalnya dari sebuah video tentang huruf rune. Pembicaranya sedang
+menjelaskan pelafalan huruf-huruf itu, lalu sempat meminta maaf karena
+tidak bisa menuliskan pelafalannya dengan benar — keyboard memang tidak
+punya simbol-simbol tersebut. Kalimat itu terus terngiang. Menulis
+pelafalan seharusnya tidak perlu menyerah hanya karena keyboard, jadi saya
+minta Muse membuatkan yang bisa, dan inilah hasilnya.
+
+Halaman utama menyusun bunyi bahasa Jepang menurut cara bunyi itu
+dihasilkan. Bunyi asing, diakritik, dan tanda kurung diletakkan di halaman
+simbol dan tekan lama. Setiap tombol menunjukkan bunyi tetangga tekan
+lamanya sebagai petunjuk kecil di pojok kanan atas, seperti Gboard:
+`ɸ` memberi β f v, `s` memberi ʃ ʒ θ, `a` memberi ɐ ɑ æ. Halaman simbol
+(`?123`) berisi `/ [ ] ˈ ˌ ː ꜜ ꜛ`, diakritik gabungan
+(◌̥ ◌̬ ◌̃ ◌̟ ◌̠ ◌̩ ◌̯), ʰ ʲ ʷ, dan θ ð ʃ ʒ f v x. Tekan lama bilah spasi
+membuka menu ganti bahasa/IME, seperti keyboard lain.
+
+Keyboard ini berpasangan dengan [ipayomi](https://github.com/drkai-lab/ipayomi),
+yang membacakan IPA dengan suara AquesTalk: ketik `/kʲoː wa iː teŋki da ne/`
+di sini, dengarkan di sana.
+
+Ini adalah fork dari [Simple Keyboard](https://github.com/rkkr/simple-keyboard)
+karya Raimondas Rimkus, yang berbasis AOSP LatinIME. Mesinnya — rendering
+tombol, popup, tema, pengaturan — milik mereka di bawah Apache-2.0. Yang
+baru di sini adalah tata letak IPA, subtipe Jepang yang memilihnya secara
+default, dan identitas aplikasi. Tanpa izin jaringan, tanpa iklan, tanpa
+pelacakan; satu-satunya izin adalah Getar, sama seperti upstream.
+
+Instalasi: unduh APK dari [Releases](../../releases), pasang, lalu
+aktifkan "IPA Keyboard Kai" di Pengaturan → Sistem → Bahasa & masukan →
+Keyboard di layar. Jika bahasa sistem Jepang, tata letak IPA menjadi
+default; jika tidak, pilih 日本語 (IPA) di pengaturan bahasa keyboard
+ini. Tata letak QWERTY tetap ada sebagai subtipe kedua. APK dibangun oleh
+GitHub Actions dari sumber ini dan ditandatangani dengan kunci debug, jadi
+Android akan memperingatkan sumber tidak dikenal — itu wajar untuk
+sideload. Lisensi Apache-2.0; hak cipta tata letak IPA dan perubahan
+adalah AppWizz Kai (2026), pemberitahuan hak cipta upstream tetap ada di
+sumber. Lihat [NOTICE](NOTICE).
