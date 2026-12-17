@@ -2,12 +2,12 @@ apply plugin: 'com.android.application'
 
 android {
     defaultConfig {
-        applicationId "rkr.simplekeyboard.inputmethod"
+        applicationId "jp.kai.ipakeyboard"
         compileSdk 37
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 151
-        versionName "6.10"
+        versionCode 1
+        versionName "0.1.0"
     }
     buildTypes {
         release {

@@ -80,6 +80,7 @@ public final class SubtypeLocaleUtils {
     private static final String LOCALE_INDONESIAN_1 = "in"; // Android 14
     private static final String LOCALE_INDONESIAN_2 = "id"; // Android 15
     private static final String LOCALE_ICELANDIC = "is";
+    private static final String LOCALE_JAPANESE = "ja";
     private static final String LOCALE_ITALIAN = "it";
     private static final String LOCALE_ITALIAN_SWITZERLAND = "it_CH";
     private static final String LOCALE_HEBREW_1 = "iw"; // Android 14
@@ -127,6 +128,7 @@ public final class SubtypeLocaleUtils {
     private static final String LOCALE_ZULU = "zu";
 
     private static final String[] sSupportedLocales = new String[] {
+            LOCALE_JAPANESE,
             LOCALE_ENGLISH_UNITED_STATES,
             LOCALE_ENGLISH_GREAT_BRITAIN,
             LOCALE_AFRIKAANS,
@@ -246,6 +248,7 @@ public final class SubtypeLocaleUtils {
     public static final String LAYOUT_NEPALI_ROMANIZED = "nepali_romanized";
     public static final String LAYOUT_NEPALI_TRADITIONAL = "nepali_traditional";
     public static final String LAYOUT_NORDIC = "nordic";
+    public static final String LAYOUT_IPA = "ipa";
     public static final String LAYOUT_QWERTY = "qwerty";
     public static final String LAYOUT_QWERTZ = "qwertz";
     public static final String LAYOUT_SAKHA = "sakha";
@@ -387,6 +390,11 @@ public final class SubtypeLocaleUtils {
             // The first subtype that is specified to be built here for each locale will be
             // considered the default.
             switch (mLocale) {
+                case LOCALE_JAPANESE:
+                    addLayout(LAYOUT_IPA, R.string.subtype_ipa);
+                    addLayout(LAYOUT_QWERTY);
+                    addGenericLayouts();
+                    break;
                 case LOCALE_AFRIKAANS:
                 case LOCALE_AZERBAIJANI_AZERBAIJAN:
                 case LOCALE_ENGLISH_INDIA:

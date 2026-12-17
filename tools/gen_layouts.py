@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Generate the IPA keyboard layout XML files for IPA Keyboard Kai.
+
+The arrangement is original: Japanese phonemes on the main page, grouped by
+place/manner of articulation; foreign sounds and diacritics on the symbols
+page; related symbols on long-press (moreKeys).
+"""
+import pathlib
+from xml.sax.saxutils import escape
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+XML = ROOT / "app/src/main/res/xml"
+
+HEADER = """<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 AppWizz Kai
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+          http://www.apache.org/licenses/LICENSE-2.0
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+"""
+
+
+def key(spec, more=None):
+    attrs = f'latin:keySpec="{escape(spec, {chr(34): "&quot;"})}"'
+    if more:
+        attrs += f' latin:moreKeys="{escape(more, {chr(34): "&quot;"})}"'
+    return f"        <Key {attrs} />"
+
+
+def rowkeys(name, keys):
+    body = "\n".join(key(s, m) for s, m in keys)
+    (XML / name).write_text(
+        HEADER
+        + '<merge xmlns:latin="http://schemas.android.com/apk/res-auto">\n'
+        + body
+        + "\n</merge>\n",
+        encoding="utf-8",
+    )
+
+
+# Main page, row 1: plosives, glottal stop, nasals
+rowkeys("rowkeys_ipa1.xml", [
+    ("p", "pʰ"), ("b", None), ("t", "tʰ"), ("d", None), ("k", "kʰ"),
+    ("ɡ", "ɢ"), ("ʔ", None), ("m", "ɱ"), ("n", "ɲŋ"), ("ɴ", "ŋ"),
+])
+# Row 2: fricatives, affricates, h
+rowkeys("rowkeys_ipa2.xml", [
+    ("ɸ", "βfv"), ("s", "ʃʒθð"), ("z", None), ("ɕ", "ʑ"), ("ʑ", None),
+    ("tɕ|tɕ", None), ("dʑ|dʑ", None), ("ts|ts", None), ("dz|dz", None),
+    ("h", "ɦçxɣ"),
+])
+# Row 3 (7 keys between shift/delete slots): vowels and prosody
+rowkeys("rowkeys_ipa3.xml", [
+    ("a", "ɐäɑɒæ"), ("i", "ɪyʏ"), ("ɯ", "uʊ"), ("e", "ɛɜə"),
+    ("o", "ɔøœ"), ("ː", "ˑ"), ("ꜜ", "ꜛˈˌ"),
+])
+# Row 3b extras used in the 10-key variant row: approximants + palatalisation
+rowkeys("rowkeys_ipa3b.xml", [
+    ("ɾ", "rɹl"), ("w", "ʍ"), ("j", "ʝ"), ("ʲ", None), ("ʷ", None),
+    ("ɰ", None), ("ɥ", None),
+])
+
+# Symbols page
+rowkeys("rowkeys_ipa_symbols1.xml", [
+    ("/", "|‖"), ("[", None), ("]", None), ("ˈ", "ˌ"), ("ˌ", None),
+    ("ː", "ˑ"), ("ꜜ", None), ("ꜛ", None), (".", None), ("?", None),
+])
+combining = ["̥", "̬", "̃", "̟", "̠", "̩", "̯"]
+rowkeys("rowkeys_ipa_symbols2.xml",
+        [(f"◌{c}|{c}", None) for c in combining]
+        + [("ʰ", None), ("ʲ", None), ("ʷ", None)])
+rowkeys("rowkeys_ipa_symbols3.xml", [
+    ("θ", None), ("ð", None), ("ʃ", None), ("ʒ", None), ("f", None),
+    ("v", None), ("x", None),
+])
+
+(XML / "rows_ipa.xml").write_text(HEADER + """<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <Row latin:keyWidth="10%p">
+        <include latin:keyboardLayout="@xml/rowkeys_ipa1" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <include latin:keyboardLayout="@xml/rowkeys_ipa2" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <Key latin:keyStyle="shiftKeyStyle" latin:keyWidth="14%p" />
+        <include latin:keyXPos="15%p" latin:keyboardLayout="@xml/rowkeys_ipa3" />
+        <Key latin:keyStyle="deleteKeyStyle" latin:keyXPos="86%p" latin:keyWidth="14%p" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <include latin:keyXPos="15%p" latin:keyboardLayout="@xml/rowkeys_ipa3b" />
+    </Row>
+</merge>
+""", encoding="utf-8")
+
+(XML / "kbd_ipa.xml").write_text(HEADER + """<Keyboard xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <include latin:keyboardLayout="@xml/key_styles_common" />
+    <include latin:keyboardLayout="@xml/rows_ipa" />
+    <include latin:keyboardLayout="@xml/row_qwerty4" />
+</Keyboard>
+""", encoding="utf-8")
+
+(XML / "rows_ipa_symbols.xml").write_text(HEADER + """<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <include latin:keyboardLayout="@xml/key_styles_common" />
+    <Row latin:keyWidth="10%p">
+        <include latin:keyboardLayout="@xml/rowkeys_ipa_symbols1" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <include latin:keyboardLayout="@xml/rowkeys_ipa_symbols2" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <Key latin:keyStyle="toMoreSymbolKeyStyle" latin:keyWidth="14%p" />
+        <include latin:keyXPos="15%p" latin:keyboardLayout="@xml/rowkeys_ipa_symbols3" />
+        <Key latin:keyStyle="deleteKeyStyle" latin:keyXPos="86%p" latin:keyWidth="14%p" />
+    </Row>
+    <Row latin:keyWidth="10%p" latin:backgroundType="functional">
+        <Key latin:keyStyle="toAlphaKeyStyle" latin:keyWidth="15%p" />
+        <include latin:keyboardLayout="@xml/row_symbols4" />
+        <Key latin:keyStyle="enterKeyStyle" latin:keyWidth="fillRight" />
+    </Row>
+</merge>
+""", encoding="utf-8")
+
+(XML / "kbd_ipa_symbols.xml").write_text(HEADER + """<Keyboard xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <include latin:keyboardLayout="@xml/rows_ipa_symbols" />
+</Keyboard>
+""", encoding="utf-8")
+
+(XML / "keyboard_layout_set_ipa.xml").write_text(HEADER + """<KeyboardLayoutSet xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <Element latin:elementName="alphabet" latin:elementKeyboard="@xml/kbd_ipa" />
+    <Element latin:elementName="symbols" latin:elementKeyboard="@xml/kbd_ipa_symbols" />
+    <Element latin:elementName="symbolsShifted" latin:elementKeyboard="@xml/kbd_symbols_shift" />
+    <Element latin:elementName="phone" latin:elementKeyboard="@xml/kbd_phone" />
+    <Element latin:elementName="phoneSymbols" latin:elementKeyboard="@xml/kbd_phone_symbols" />
+    <Element latin:elementName="number" latin:elementKeyboard="@xml/kbd_number" />
+</KeyboardLayoutSet>
+""", encoding="utf-8")
+
+print("layouts written")

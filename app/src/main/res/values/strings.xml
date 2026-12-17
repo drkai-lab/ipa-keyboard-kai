@@ -81,6 +81,7 @@
     <string name="subtype_akkhor">Akkhor</string>
     <!-- Description for Ergo-L keyboard layout. -->
     <string name="subtype_ergol">Ergo-L</string>
+    <string name="subtype_ipa">IPA</string>
     <!-- Description for Hcesar keyboard layout. -->
     <string name="subtype_hcesar">HCESAR</string>
 

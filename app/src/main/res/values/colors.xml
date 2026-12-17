@@ -20,7 +20,7 @@
 -->
 
 <resources>
-    <color name="ic_launcher_background">#ECEFF1</color>
+    <color name="ic_launcher_background">#FF2400</color>
 
     <!-- Color resources for LXX_System theme. -->
     <!-- Material theme values @color/material_* are private, so they are copied here. -->
@@ -33,7 +33,7 @@
     <color name="key_background_normal_lxx_system">#ffd6d7d7</color>
     <color name="key_background_pressed_lxx_system">#20000000</color>
     <!-- Color resources for LXX_Light theme. -->
-    <color name="background_lxx_light">#ECEFF1</color>
+    <color name="background_lxx_light">#FF2400</color>
     <color name="background_secondary_lxx_light">#20000000</color>
     <color name="key_text_color_lxx_light">#37474F</color>
     <color name="key_functional_text_color_lxx_light">#CC37474F</color>
