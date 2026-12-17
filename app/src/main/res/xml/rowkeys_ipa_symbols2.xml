@@ -11,14 +11,14 @@
      limitations under the License.
 -->
 <merge xmlns:latin="http://schemas.android.com/apk/res-auto">
-        <Key latin:keySpec="◌̥|̥" />
-        <Key latin:keySpec="◌̬|̬" />
-        <Key latin:keySpec="◌̃|̃" />
-        <Key latin:keySpec="◌̟|̟" />
-        <Key latin:keySpec="◌̠|̠" />
-        <Key latin:keySpec="◌̩|̩" />
-        <Key latin:keySpec="◌̯|̯" />
-        <Key latin:keySpec="ʰ" />
-        <Key latin:keySpec="ʲ" />
-        <Key latin:keySpec="ʷ" />
+        <Key latin:keySpec="◌̥|̥" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keySpec="◌̬|̬" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keySpec="◌̃|̃" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keySpec="◌̟|̟" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keySpec="◌̠|̠" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keySpec="◌̩|̩" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keySpec="◌̯|̯" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keySpec="ʰ" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keySpec="ʲ" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keySpec="ʷ" latin:keyLabelFlags="preserveCase" />
 </merge>

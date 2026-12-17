@@ -11,14 +11,14 @@
      limitations under the License.
 -->
 <merge xmlns:latin="http://schemas.android.com/apk/res-auto">
-        <Key latin:keySpec="/" latin:moreKeys="|‖" latin:keyHintLabel="|‖" />
-        <Key latin:keySpec="[" latin:moreKeys="(" latin:keyHintLabel="(" />
-        <Key latin:keySpec="]" latin:moreKeys=")" latin:keyHintLabel=")" />
-        <Key latin:keySpec="ˈ" latin:moreKeys="ˌ" latin:keyHintLabel="ˌ" />
-        <Key latin:keySpec="ˌ" latin:moreKeys="ˈ" latin:keyHintLabel="ˈ" />
-        <Key latin:keySpec="ː" latin:moreKeys="ˑ" latin:keyHintLabel="ˑ" />
-        <Key latin:keySpec="ꜜ" latin:moreKeys="↘" latin:keyHintLabel="↘" />
-        <Key latin:keySpec="ꜛ" latin:moreKeys="↗" latin:keyHintLabel="↗" />
-        <Key latin:keySpec="." latin:moreKeys="," latin:keyHintLabel="," />
-        <Key latin:keySpec="?" latin:moreKeys="!" latin:keyHintLabel="!" />
+        <Key latin:keySpec="/" latin:keyLabelFlags="preserveCase" latin:moreKeys="|‖" latin:keyHintLabel="|‖" />
+        <Key latin:keySpec="[" latin:keyLabelFlags="preserveCase" latin:moreKeys="(" latin:keyHintLabel="(" />
+        <Key latin:keySpec="]" latin:keyLabelFlags="preserveCase" latin:moreKeys=")" latin:keyHintLabel=")" />
+        <Key latin:keySpec="ˈ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ˌ" latin:keyHintLabel="ˌ" />
+        <Key latin:keySpec="ˌ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ˈ" latin:keyHintLabel="ˈ" />
+        <Key latin:keySpec="ː" latin:keyLabelFlags="preserveCase" latin:moreKeys="ˑ" latin:keyHintLabel="ˑ" />
+        <Key latin:keySpec="ꜜ" latin:keyLabelFlags="preserveCase" latin:moreKeys="↘" latin:keyHintLabel="↘" />
+        <Key latin:keySpec="ꜛ" latin:keyLabelFlags="preserveCase" latin:moreKeys="↗" latin:keyHintLabel="↗" />
+        <Key latin:keySpec="." latin:keyLabelFlags="preserveCase" latin:moreKeys="," latin:keyHintLabel="," />
+        <Key latin:keySpec="?" latin:keyLabelFlags="preserveCase" latin:moreKeys="!" latin:keyHintLabel="!" />
 </merge>

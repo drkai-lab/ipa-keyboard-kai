@@ -27,7 +27,9 @@ HEADER = """<?xml version="1.0" encoding="utf-8"?>
 
 
 def key(spec, more=None):
-    attrs = f'latin:keySpec="{escape(spec, {chr(34): "&quot;"})}"'
+    # preserveCase: IPA symbols must never be upcased by shift/auto-cap
+    # (ɸ would become a different symbol, hints turned into BFV etc.)
+    attrs = f'latin:keySpec="{escape(spec, {chr(34): "&quot;"})}" latin:keyLabelFlags="preserveCase"'
     if more:
         attrs += f' latin:moreKeys="{escape(more, {chr(34): "&quot;"})}"'
         # Gboard-style hint: the long-press neighbours, small, at the
@@ -104,7 +106,7 @@ rowkeys("rowkeys_ipa_symbols3.xml", [
 (XML / "kbd_ipa.xml").write_text(HEADER + """<Keyboard xmlns:latin="http://schemas.android.com/apk/res-auto">
     <include latin:keyboardLayout="@xml/key_styles_common" />
     <include latin:keyboardLayout="@xml/rows_ipa" />
-    <include latin:keyboardLayout="@xml/row_qwerty4" />
+    <include latin:keyboardLayout="@xml/row_ipa4" />
 </Keyboard>
 """, encoding="utf-8")
 
@@ -145,3 +147,16 @@ rowkeys("rowkeys_ipa_symbols3.xml", [
 """, encoding="utf-8")
 
 print("layouts written")
+
+
+# Bottom row: wide comma/period keys, clear of the Android nav area
+(XML / "row_ipa4.xml").write_text(HEADER + """<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <Row latin:keyWidth="10%p">
+        <Key latin:keyStyle="toSymbolKeyStyle" latin:keyWidth="15%p" />
+        <Key latin:keySpec="," latin:keyWidth="13%p" latin:keyLabelFlags="preserveCase" />
+        <include latin:keyboardLayout="@xml/key_space_5kw" />
+        <Key latin:keySpec="." latin:keyWidth="13%p" latin:keyLabelFlags="preserveCase" />
+        <Key latin:keyStyle="enterKeyStyle" latin:keyWidth="fillRight" />
+    </Row>
+</merge>
+""", encoding="utf-8")
