@@ -29,6 +29,7 @@ import android.util.Log;
 
 import rkr.simplekeyboard.inputmethod.R;
 import rkr.simplekeyboard.inputmethod.latin.utils.ApplicationUtils;
+import rkr.simplekeyboard.inputmethod.latin.utils.CrashLog;
 
 public final class SettingsFragment extends InputMethodSettingsFragment {
     private static final String TAG = "SettingsFragment";
@@ -43,6 +44,44 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
                 ApplicationUtils.getActivityTitleResId(getActivity(), SettingsActivity.class));
         final Resources res = getResources();
 
+        final Preference crashPreference = findPreference("last_crash");
+        try {
+            crashPreference.setSummary("Version "
+                    + getActivity().getPackageManager().getPackageInfo(
+                            getActivity().getPackageName(), 0).versionName);
+        } catch (Exception ignored) {
+        }
+        crashPreference.setOnPreferenceClickListener(preference -> {
+            final String crash = CrashLog.read(getActivity());
+            final android.widget.TextView text =
+                    new android.widget.TextView(getActivity());
+            text.setText(crash != null ? crash
+                    : "No crash recorded. / クラッシュは記録されていません。");
+            text.setTextSize(11);
+            final android.widget.ScrollView scroll =
+                    new android.widget.ScrollView(getActivity());
+            scroll.addView(text);
+            new android.app.AlertDialog.Builder(getActivity())
+                    .setTitle("Last crash / 前回のクラッシュ")
+                    .setView(scroll)
+                    .setPositiveButton("Copy / コピー", (d, w) -> {
+                        if (crash != null) {
+                            final android.content.ClipboardManager clipboard =
+                                    (android.content.ClipboardManager) getActivity()
+                                            .getSystemService(
+                                                    android.content.Context.CLIPBOARD_SERVICE);
+                            if (clipboard != null) {
+                                clipboard.setPrimaryClip(android.content.ClipData
+                                        .newPlainText("crash", crash));
+                            }
+                        }
+                    })
+                    .setNegativeButton("Clear / 消去",
+                            (d, w) -> CrashLog.clear(getActivity()))
+                    .setNeutralButton(android.R.string.ok, null)
+                    .show();
+            return true;
+        });
         findPreference("privacy_policy").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override
             public boolean onPreferenceClick(Preference preference) {
