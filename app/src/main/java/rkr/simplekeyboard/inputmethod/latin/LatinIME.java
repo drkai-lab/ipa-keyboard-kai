@@ -46,6 +46,7 @@ import android.view.ViewGroup.LayoutParams;
 import android.view.Window;
 import android.view.WindowInsetsController;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
@@ -639,12 +640,16 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     }
 
     private boolean showInputMethodPicker() {
-        if (isShowingOptionDialog()) {
+        // Space long-press: show the system IME/language picker, like
+        // other keyboards. The upstream subtype dialog silently returns
+        // null when it counts fewer than two enabled subtypes.
+        final InputMethodManager imm = (InputMethodManager)
+                getSystemService(INPUT_METHOD_SERVICE);
+        if (imm == null) {
             return false;
         }
-        mOptionsDialog = mRichImm.showSubtypePicker(this,
-                mKeyboardSwitcher.getMainKeyboardView().getWindowToken(), this);
-        return mOptionsDialog != null;
+        imm.showInputMethodPicker();
+        return true;
     }
 
     public Locale getCurrentLayoutLocale() {
