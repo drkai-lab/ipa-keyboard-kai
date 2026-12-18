@@ -16,11 +16,11 @@
       "tintColor": "C40000",
       "versions": [
         {
-          "version": "0.4.0",
+          "version": "0.4.1",
           "date": "2026-12-18",
           "localizedDescription": "Full IPA chart coverage.",
-          "downloadURL": "https://github.com/drkai-lab/ipa-keyboard-kai/releases/download/ios-v0.4.0/IPAKeyboardKai.ipa",
-          "size": 38653,
+          "downloadURL": "https://github.com/drkai-lab/ipa-keyboard-kai/releases/download/ios-v0.4.1/IPAKeyboardKai.ipa",
+          "size": 80135,
           "minOSVersion": "16.0"
         }
       ],
