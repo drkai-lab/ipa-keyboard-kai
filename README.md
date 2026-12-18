@@ -1,5 +1,7 @@
 # IPAキーボード改 (IPA Keyboard Kai)
 
+![IPAキーボード改 icon](icon/icon.png)
+
 An Android keyboard for typing IPA (the International Phonetic Alphabet),
 arranged for Japanese first. Free for everyone, everywhere —
 download it from Releases and use it as you like.
