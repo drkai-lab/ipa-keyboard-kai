@@ -648,69 +648,17 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     }
 
     private boolean showInputMethodPicker() {
-        // Space long-press: language/IME switch menu, like other
-        // keyboards. getEnabledInputMethodList() returned only this IME
-        // on the test device, so enumerate every IME and keep the ones
-        // with enabled subtypes (plus this one), one row per subtype.
+        // Space long-press: the system keyboard picker, same as the
+        // globe button in the navigation bar. A hand-built list cannot
+        // match it: Gboard manages its languages internally and reports
+        // no enabled system subtypes to other apps, so it never showed
+        // up in our own menu.
         final InputMethodManager imm = (InputMethodManager)
                 getSystemService(INPUT_METHOD_SERVICE);
-        if (imm == null || mKeyboardSwitcher.getMainKeyboardView() == null) {
+        if (imm == null) {
             return false;
         }
-        final List<String> labels = new ArrayList<>();
-        final List<String> ids = new ArrayList<>();
-        final List<InputMethodSubtype> subtypes = new ArrayList<>();
-        for (final InputMethodInfo imi : imm.getInputMethodList()) {
-            final List<InputMethodSubtype> enabled =
-                    imm.getEnabledInputMethodSubtypeList(imi, true);
-            final boolean isSelf = imi.getPackageName().equals(getPackageName());
-            if (enabled.isEmpty() && !isSelf) {
-                continue;
-            }
-            final CharSequence imeName = imi.loadLabel(getPackageManager());
-            if (enabled.isEmpty()) {
-                labels.add(String.valueOf(imeName));
-                ids.add(imi.getId());
-                subtypes.add(null);
-            } else {
-                for (final InputMethodSubtype subtype : enabled) {
-                    final CharSequence subtypeName =
-                            subtype.getDisplayName(this, imi.getPackageName(),
-                                    getApplicationInfo());
-                    labels.add(subtypeName + " (" + imeName + ")");
-                    ids.add(imi.getId());
-                    subtypes.add(subtype);
-                }
-            }
-        }
-        if (labels.isEmpty()) {
-            return false;
-        }
-        final AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(getString(R.string.change_keyboard)
-                        + " (" + labels.size() + ")")
-                .setItems(labels.toArray(new CharSequence[0]), (d, which) -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        final InputMethodSubtype subtype = subtypes.get(which);
-                        if (subtype != null) {
-                            switchInputMethod(ids.get(which), subtype);
-                        } else {
-                            switchInputMethod(ids.get(which));
-                        }
-                    } else {
-                        imm.showInputMethodPicker();
-                    }
-                })
-                .create();
-        final Window window = dialog.getWindow();
-        if (window != null) {
-            final WindowManager.LayoutParams lp = window.getAttributes();
-            lp.token = mKeyboardSwitcher.getMainKeyboardView().getWindowToken();
-            lp.type = WindowManager.LayoutParams.TYPE_APPLICATION_ATTACHED_DIALOG;
-            window.setAttributes(lp);
-            window.addFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
-        }
-        dialog.show();
+        imm.showInputMethodPicker();
         return true;
     }
 

@@ -6,8 +6,8 @@ android {
         compileSdk 37
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 13
-        versionName "0.3.1"
+        versionCode 14
+        versionName "0.3.2"
     }
     // Fixed signing key from CI secrets. Without this every CI runner
     // generates a fresh debug key, so each release has a different
