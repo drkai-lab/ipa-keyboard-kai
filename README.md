@@ -1,7 +1,8 @@
-# IPA Keyboard Kai
+# IPAキーボード改 (IPA Keyboard Kai)
 
 An Android keyboard for typing IPA (the International Phonetic Alphabet),
-arranged for Japanese first.
+arranged for Japanese first. Free for everyone, everywhere —
+download it from Releases and use it as you like.
 
 It started with a video about runes. The presenter was explaining how the
 letters were pronounced, and at some point apologised that they couldn't
@@ -42,7 +43,7 @@ permission is Vibrate, same as upstream.
 ## Install
 
 Download the APK from [Releases](../../releases), install it, then enable
-"IPA Keyboard Kai" under Settings → System → Languages & input → On-screen
+"IPAキーボード改" under Settings → System → Languages & input → On-screen
 keyboard. With a Japanese system language the IPA layout is the default;
 otherwise pick 日本語 (IPA) in the keyboard's own language settings. The
 QWERTY layout is still there as a second subtype.
@@ -81,6 +82,7 @@ copyright notices in the source. See [NOTICE](NOTICE).
 ## 日本語
 
 IPA（国際音声記号）を打つための Android キーボードで、配列は日本語優先です。
+全世界に無料配布しています。Releases からダウンロードして自由に使ってください。
 
 きっかけはルーン文字の解説動画でした。解説者が文字の発音を説明していて、
 「キーボードの都合で発音表記ができない」と断っていたのが引っかかって。
@@ -107,7 +109,7 @@ IPA を AquesTalk の声で読み上げる [ipayomi](https://github.com/drkai-la
 権限は上流と同じくバイブレーションのみです。
 
 インストールは [Releases](../../releases) の APK から。入れたら
-設定→システム→言語と入力→画面キーボード で「IPA Keyboard Kai」を
+設定→システム→言語と入力→画面キーボード で「IPAキーボード改」を
 有効にしてください。システム言語が日本語なら IPA 配列が既定です。
 QWERTY も第2サブタイプとして残してあります。APK は作者のマシン（thx）で
 このソースからビルドし、固定の鍵で署名しています。提供元不明の
@@ -152,7 +154,7 @@ AppWizz Kai（2026）、Simple Keyboard と AOSP LatinIME の著作権表示は
 一样是振动。
 
 安装：从 [Releases](../../releases) 下载 APK 安装，然后在
-设置→系统→语言和输入法→屏幕键盘 中启用「IPA Keyboard Kai」。
+设置→系统→语言和输入法→屏幕键盘 中启用「IPAキーボード改」。
 系统语言为日语时默认就是 IPA 布局；否则在本键盘的语言设置里选择
 日本語 (IPA)。QWERTY 布局作为第二子类型保留。APK 由 GitHub Actions
 从本源码构建并以调试密钥签名，Android 会提示来源不明，这是侧载的正常
@@ -194,7 +196,7 @@ AppWizz Kai（2026）、Simple Keyboard と AOSP LatinIME の著作権表示は
 一樣是震動。
 
 安裝：從 [Releases](../../releases) 下載 APK 安裝，然後在
-設定→系統→語言與輸入法→螢幕鍵盤 中啟用「IPA Keyboard Kai」。
+設定→系統→語言與輸入法→螢幕鍵盤 中啟用「IPAキーボード改」。
 系統語言為日語時預設就是 IPA 佈局；否則在本鍵盤的語言設定裡選擇
 日本語 (IPA)。QWERTY 佈局作為第二子類型保留。APK 由 GitHub Actions
 從本原始碼建置並以除錯金鑰簽署，Android 會提示來源不明，這是側載的正常
@@ -245,7 +247,7 @@ kebenaran rangkaian, tiada iklan, tiada penjejakan; satu-satunya
 kebenaran ialah Getaran, sama seperti huluan.
 
 Pemasangan: muat turun APK daripada [Releases](../../releases), pasang,
-kemudian aktifkan "IPA Keyboard Kai" di Tetapan → Sistem → Bahasa &
+kemudian aktifkan "IPAキーボード改" di Tetapan → Sistem → Bahasa &
 input → Papan kekunci pada skrin. Jika bahasa sistem ialah Jepun, susun
 atur IPA menjadi lalai; jika tidak, pilih 日本語 (IPA) dalam tetapan
 bahasa papan kekunci ini. Susun atur QWERTY kekal sebagai subjenis
@@ -301,7 +303,7 @@ default, dan identitas aplikasi. Tanpa izin jaringan, tanpa iklan, tanpa
 pelacakan; satu-satunya izin adalah Getar, sama seperti upstream.
 
 Instalasi: unduh APK dari [Releases](../../releases), pasang, lalu
-aktifkan "IPA Keyboard Kai" di Pengaturan → Sistem → Bahasa & masukan →
+aktifkan "IPAキーボード改" di Pengaturan → Sistem → Bahasa & masukan →
 Keyboard di layar. Jika bahasa sistem Jepang, tata letak IPA menjadi
 default; jika tidak, pilih 日本語 (IPA) di pengaturan bahasa keyboard
 ini. Tata letak QWERTY tetap ada sebagai subtipe kedua. APK dibangun oleh
