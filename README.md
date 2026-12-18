@@ -47,8 +47,8 @@ keyboard. With a Japanese system language the IPA layout is the default;
 otherwise pick 日本語 (IPA) in the keyboard's own language settings. The
 QWERTY layout is still there as a second subtype.
 
-The release APK is built by GitHub Actions from this source and signed with
-the debug key, so Android will warn about installing from an unknown source.
+The release APK is built on the maintainer's own machine (thx) from this
+source and signed with a fixed key, so Android will warn about installing from an unknown source.
 That is expected for a sideloaded build; check the workflow run if you want
 to verify it matches the source.
 
@@ -58,7 +58,8 @@ installation that this is a dangerous or harmful app and try to block it.
 That warning appears for sideloaded apps in general; it does not mean this
 app was found to do anything harmful. If you install it anyway, you do so
 at your own risk — the source is public and the release APK is built from
-it by GitHub Actions, so you can check exactly what you are installing.
+it on the maintainer's machine, so you can check exactly what you are
+installing.
 
 ## Build
 
@@ -108,8 +109,8 @@ IPA を AquesTalk の声で読み上げる [ipayomi](https://github.com/drkai-la
 インストールは [Releases](../../releases) の APK から。入れたら
 設定→システム→言語と入力→画面キーボード で「IPA Keyboard Kai」を
 有効にしてください。システム言語が日本語なら IPA 配列が既定です。
-QWERTY も第2サブタイプとして残してあります。APK は GitHub Actions で
-このソースからビルドし、デバッグキーで署名しています。提供元不明の
+QWERTY も第2サブタイプとして残してあります。APK は作者のマシン（thx）で
+このソースからビルドし、固定の鍵で署名しています。提供元不明の
 アプリの警告が出ますが、サイドロードでは通常の挙動です。
 
 **注意:** この APK は Google Play 経由の配布ではなくデバッグキー署名のため、
@@ -117,7 +118,7 @@ QWERTY も第2サブタイプとして残してあります。APK は GitHub Act
 ブロックしようとすることがあります。これはサイドロード全般に出る警告で、
 このアプリに有害な挙動が見つかったという意味ではありません。それでも
 インストールする場合は自己責任でお願いします。ソースは公開されており、
-リリース APK は GitHub Actions でそのソースからビルドされているので、
+リリース APK は作者のマシンでそのソースからビルドされているので、
 中身は確認できます。
 
 ライセンスは上流と同じ Apache-2.0。IPA 配列と変更部分の著作権は
