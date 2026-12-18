@@ -1,8 +1,6 @@
 name: Build APK
 on:
-  push:
-    branches: [master]
-  workflow_dispatch:
+  workflow_dispatch:  # CI runs on thx; manual dispatch only
 jobs:
   build:
     runs-on: ubuntu-latest
