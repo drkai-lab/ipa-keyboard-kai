@@ -1,0 +1,29 @@
+name: Build iOS IPA (unsigned, for AltStore)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project ios/IPAKeyboardKai.xcodeproj \
+            -scheme IPAKeyboardKai \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/IPAKeyboardKai.app Payload/
+          zip -qry IPAKeyboardKai.ipa Payload
+          ls -la IPAKeyboardKai.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IPAKeyboardKai-ipa
+          path: IPAKeyboardKai.ipa
