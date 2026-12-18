@@ -81,6 +81,11 @@ AltStore re-signs the app with your own Apple ID. With a free Apple ID the
 app expires after 7 days (it refreshes automatically while AltServer is on
 the same Wi-Fi) and you can have at most 3 sideloaded apps at a time.
 
+[SideStore](https://sidestore.io) works too, with the same source URL.
+SideStore only needs a computer for the first setup; after that it
+refreshes apps on the iPhone itself (via its local VPN), so no AltServer
+on the same Wi-Fi is needed.
+
 ## Build
 
 ```sh
@@ -158,6 +163,10 @@ AppWizz Kai（2026）、Simple Keyboard と AOSP LatinIME の著作権表示は
 
 AltStoreが自分のApple IDで再署名します。無料Apple IDでは7日で期限切れ
 （AltServerと同じWi-Fiにいれば自動更新）、同時に入れられるのは3アプリまでです。
+
+[SideStore](https://sidestore.io) でも同じソースURLで入れられます。
+SideStoreは初回セットアップだけPCが必要で、以降はiPhone単体で再署名
+（ローカルVPN経由）できるため、AltServerと同じWi-Fiにいる必要がありません。
 
 ---
 

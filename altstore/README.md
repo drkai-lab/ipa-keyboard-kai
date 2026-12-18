@@ -1,4 +1,4 @@
-# AltStoreで配布・インストール
+# AltStore / SideStoreで配布・インストール
 
 ## 利用者向け
 
@@ -19,3 +19,8 @@ IPAはMacでしか作れません。
    （AltStoreは利用者のApple IDで再署名するので、開発用署名のIPAでよい）
 3. GitHub Release `ios-v0.4.0` を作り `IPAKeyboardKai.ipa` を添付
 4. `altstore/source.json` の `size` をIPAの実サイズに更新してpush
+
+## SideStore
+
+同じソースURLがSideStoreでも使えます。SideStoreは初回だけPCが必要で、
+以降はiPhone単体で再署名できます（https://sidestore.io）。
