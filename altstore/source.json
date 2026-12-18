@@ -1,0 +1,34 @@
+{
+  "name": "IPAキーボード改",
+  "identifier": "jp.kai.ipakeyboard.source",
+  "subtitle": "Japanese-first IPA keyboard, free for everyone",
+  "description": "IPAキーボード改 — 日本語音素を前面に出したIPAキーボード。全記号網羅、無料配布。",
+  "iconURL": "https://raw.githubusercontent.com/drkai-lab/ipa-keyboard-kai/master/icon/icon.png",
+  "website": "https://github.com/drkai-lab/ipa-keyboard-kai",
+  "apps": [
+    {
+      "name": "IPAキーボード改",
+      "bundleIdentifier": "jp.kai.ipakeyboard",
+      "developerName": "AppWizz Kai",
+      "subtitle": "Japanese-first IPA keyboard",
+      "localizedDescription": "日本語優先配列のIPAキーボード。記号ページ2枚＋長押し近傍でIPA表の全記号を網羅。",
+      "iconURL": "https://raw.githubusercontent.com/drkai-lab/ipa-keyboard-kai/master/icon/icon.png",
+      "tintColor": "C40000",
+      "versions": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-18",
+          "localizedDescription": "Full IPA chart coverage.",
+          "downloadURL": "https://github.com/drkai-lab/ipa-keyboard-kai/releases/download/ios-v0.4.0/IPAKeyboardKai.ipa",
+          "size": 0,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
