@@ -65,6 +65,22 @@ at your own risk — the source is public and the release APK is built from
 it on the maintainer's machine, so you can check exactly what you are
 installing.
 
+### iOS (AltStore)
+
+There is an iOS version with the same layout. It is distributed free
+through AltStore:
+
+1. Install AltServer on your computer and AltStore on your iPhone
+   (https://altstore.io).
+2. In AltStore, open Sources → + and add this source URL:
+   `https://raw.githubusercontent.com/drkai-lab/ipa-keyboard-kai/master/altstore/source.json`
+3. Install "IPAキーボード改", then enable it under Settings → General →
+   Keyboard → Keyboards → Add New Keyboard.
+
+AltStore re-signs the app with your own Apple ID. With a free Apple ID the
+app expires after 7 days (it refreshes automatically while AltServer is on
+the same Wi-Fi) and you can have at most 3 sideloaded apps at a time.
+
 ## Build
 
 ```sh
@@ -129,6 +145,19 @@ QWERTY も第2サブタイプとして残してあります。APK は作者の�
 ライセンスは上流と同じ Apache-2.0。IPA 配列と変更部分の著作権は
 AppWizz Kai（2026）、Simple Keyboard と AOSP LatinIME の著作権表示は
 ソース内にそのまま残してあります。[NOTICE](NOTICE) を参照してください。
+
+### iOS版（AltStore）
+
+同じ配列のiOS版もあり、AltStoreで無料配布しています。
+
+1. PCにAltServer、iPhoneにAltStoreを入れる（https://altstore.io）
+2. AltStoreの Sources → ＋ で次のURLを追加:
+   `https://raw.githubusercontent.com/drkai-lab/ipa-keyboard-kai/master/altstore/source.json`
+3. 「IPAキーボード改」をインストールし、設定 → 一般 → キーボード →
+   キーボード → 新しいキーボードを追加… で有効化
+
+AltStoreが自分のApple IDで再署名します。無料Apple IDでは7日で期限切れ
+（AltServerと同じWi-Fiにいれば自動更新）、同時に入れられるのは3アプリまでです。
 
 ---
 
