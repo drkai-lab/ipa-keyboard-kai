@@ -57,24 +57,24 @@ def rowkeys(name, keys):
 
 # Main page, row 1: plosives, glottal stop, nasals
 rowkeys("rowkeys_ipa1.xml", [
-    ("p", "pʰ"), ("b", "ɓ"), ("t", "tʰ"), ("d", "ɗ"), ("k", "kʰ"),
-    ("ɡ", "ɢ"), ("ʔ", "ʕʡ"), ("m", "ɱ"), ("n", "ɲŋ"), ("ɴ", "ŋ"),
+    ("p", "pʰ"), ("b", "ɓʙ"), ("t", "tʰ"), ("d", "ɗ"), ("k", "kʰcq"),
+    ("ɡ", "ɢɠʛɟ"), ("ʔ", "ʕʡʢ"), ("m", "ɱ"), ("n", "ɲŋ"), ("ɴ", "ŋ"),
 ])
 # Row 2: fricatives, affricates, h
 rowkeys("rowkeys_ipa2.xml", [
-    ("ɸ", "βfv"), ("s", "ʃʒθ"), ("z", "ʒð"), ("ɕ", "ʑʃ"), ("ʑ", "ʒ"),
+    ("ɸ", "βfv"), ("s", "ʃʒθ"), ("z", "ʒð"), ("ɕ", "ʑʃɧ"), ("ʑ", "ʒ"),
     ("tɕ|tɕ", "ʧ"), ("dʑ|dʑ", "ʤ"), ("ts|ts", "ʦ"), ("dz|dz", "ʣ"),
-    ("h", "ɦçx"),
+    ("h", "ɦçxʜħ"),
 ])
 # Row 3 (7 keys between shift/delete slots): vowels and prosody
 rowkeys("rowkeys_ipa3.xml", [
-    ("a", "ɐɑæ"), ("i", "ɪy"), ("ɯ", "uʊ"), ("e", "ɛə"),
-    ("o", "ɔø"), ("ː", "ˑ"), ("ꜜ", "ꜛˈˌ"),
+    ("a", "ɐɑæɒ"), ("i", "ɪyʏ"), ("ɯ", "uʊ"), ("e", "ɛəɜœ"),
+    ("o", "ɔøɵ"), ("ː", "ˑ"), ("ꜜ", "ꜛˈˌ"),
 ])
 # Row 3b extras used in the 10-key variant row: approximants + palatalisation
 rowkeys("rowkeys_ipa3b.xml", [
-    (",", None), ("ɾ", "rl"), ("w", "ʍ"), ("j", "ʝ"), ("ʲ", "ʰ"),
-    ("ʷ", "ˠ"), ("ɰ", "ɣ"), ("ɥ", "y"), (".", None),
+    (",", None), ("ɾ", "rlɹʀʁɺⱱ"), ("w", "ʍʋ"), ("j", "ʝʎ"), ("ʲ", "ʰ"),
+    ("ʷ", "ˠ"), ("ɰ", "ɣʟ"), ("ɥ", "y"), (".", None),
 ])
 
 # Symbols page
@@ -83,8 +83,10 @@ rowkeys("rowkeys_ipa_symbols1.xml", [
     ("ː", "ˑ"), ("ꜜ", "↘"), ("ꜛ", "↗"), (".", ","), ("?", "!"),
 ])
 combining = ["̥", "̬", "̃", "̟", "̠", "̩", "̯"]
+combining_more = ["\u0324", "\u0330", "\u0334", "\u0318", "\u0319",
+                  "\u0308", "\u033d"]
 rowkeys("rowkeys_ipa_symbols2.xml",
-        [(f"◌{c}|{c}", None) for c in combining]
+        [(f"◌{c}|{c}", m) for c, m in zip(combining, combining_more)]
         + [("ʰ", None), ("ʲ", None), ("ʷ", None)])
 rowkeys("rowkeys_ipa_symbols3.xml", [
     ("θ", "ð"), ("ð", "θ"), ("ʃ", "ʒ"), ("ʒ", "ʃ"), ("f", "v"),
@@ -142,10 +144,68 @@ rowkeys("rowkeys_ipa_symbols3.xml", [
 </Keyboard>
 """, encoding="utf-8")
 
+
+# Symbols page 2: the rest of the IPA chart (clicks, implosives,
+# retroflexes, remaining vowels, tones, remaining diacritics), so the
+# keyboard covers the full chart between the two symbol pages and
+# long-press neighbours.
+rowkeys("rowkeys_ipa_symbols2_1.xml", [
+    ("ǀ", None), ("ǁ", None), ("ǂ", None), ("ǃ", None), ("ʘ", None),
+    ("ɓ", None), ("ɗ", None), ("ʄ", None), ("ɠ", None), ("ʛ", "ʼ"),
+])
+rowkeys("rowkeys_ipa_symbols2_2.xml", [
+    ("ʈ", None), ("ɖ", None), ("ʂ", None), ("ʐ", None), ("ɳ", None),
+    ("ɽ", None), ("ɻ", None), ("ɭ", None), ("ɬ", None), ("ɮ", None),
+])
+rowkeys("rowkeys_ipa_symbols2_3.xml", [
+    ("ɨ", None), ("ʉ", None), ("ɘ", None), ("ɵ", None), ("ɤ", None),
+    ("ɒ", None), ("ʌ", None), ("ɜ", None), ("ɞ", None), ("ɶ", None),
+])
+rowkeys("rowkeys_ipa_symbols2_4.xml", [
+    ("˥", None), ("˦", None), ("˧", None), ("˨", None), ("˩", None),
+    ("‿", None), ("|", None),
+])
+diacritics2 = ["\u032a", "\u033a", "\u033b", "\u033c", "\u02e0",
+               "\u02e4", "\u207f", "\u02e1", "\u031a", "\u02de"]
+rowkeys("rowkeys_ipa_symbols2_5.xml",
+        [(f"◌{c}|{c}", None) for c in diacritics2])
+
+(XML / "rows_ipa_symbols2.xml").write_text(HEADER + """<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <include latin:keyboardLayout="@xml/key_styles_common" />
+    <Row latin:keyWidth="10%p">
+        <include latin:keyboardLayout="@xml/rowkeys_ipa_symbols2_1" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <include latin:keyboardLayout="@xml/rowkeys_ipa_symbols2_2" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <include latin:keyboardLayout="@xml/rowkeys_ipa_symbols2_3" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <Key latin:keyStyle="toSymbolKeyStyle" latin:keyWidth="14%p" />
+        <include latin:keyXPos="15%p" latin:keyboardLayout="@xml/rowkeys_ipa_symbols2_4" />
+        <Key latin:keyStyle="deleteKeyStyle" latin:keyXPos="86%p" latin:keyWidth="14%p" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <include latin:keyboardLayout="@xml/rowkeys_ipa_symbols2_5" />
+    </Row>
+    <Row latin:keyWidth="10%p" latin:backgroundType="functional">
+        <Key latin:keyStyle="toAlphaKeyStyle" latin:keyWidth="15%p" />
+        <include latin:keyboardLayout="@xml/row_symbols4" />
+        <Key latin:keyStyle="enterKeyStyle" latin:keyWidth="fillRight" />
+    </Row>
+</merge>
+""", encoding="utf-8")
+
+(XML / "kbd_ipa_symbols2.xml").write_text(HEADER + """<Keyboard xmlns:latin="http://schemas.android.com/apk/res-auto">
+    <include latin:keyboardLayout="@xml/rows_ipa_symbols2" />
+</Keyboard>
+""", encoding="utf-8")
+
 (XML / "keyboard_layout_set_ipa.xml").write_text(HEADER + """<KeyboardLayoutSet xmlns:latin="http://schemas.android.com/apk/res-auto">
     <Element latin:elementName="alphabet" latin:elementKeyboard="@xml/kbd_ipa" />
     <Element latin:elementName="symbols" latin:elementKeyboard="@xml/kbd_ipa_symbols" />
-    <Element latin:elementName="symbolsShifted" latin:elementKeyboard="@xml/kbd_symbols_shift" />
+    <Element latin:elementName="symbolsShifted" latin:elementKeyboard="@xml/kbd_ipa_symbols2" />
     <Element latin:elementName="phone" latin:elementKeyboard="@xml/kbd_phone" />
     <Element latin:elementName="phoneSymbols" latin:elementKeyboard="@xml/kbd_phone_symbols" />
     <Element latin:elementName="number" latin:elementKeyboard="@xml/kbd_number" />

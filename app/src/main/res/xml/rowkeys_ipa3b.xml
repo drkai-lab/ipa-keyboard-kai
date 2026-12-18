@@ -12,12 +12,12 @@
 -->
 <merge xmlns:latin="http://schemas.android.com/apk/res-auto">
         <Key latin:keySpec="," latin:keyLabelFlags="preserveCase" />
-        <Key latin:keySpec="ɾ" latin:keyLabelFlags="preserveCase" latin:moreKeys="r,l" latin:keyHintLabel="rl" />
-        <Key latin:keySpec="w" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʍ" latin:keyHintLabel="ʍ" />
-        <Key latin:keySpec="j" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʝ" latin:keyHintLabel="ʝ" />
+        <Key latin:keySpec="ɾ" latin:keyLabelFlags="preserveCase" latin:moreKeys="r,l,ɹ,ʀ,ʁ,ɺ,ⱱ" latin:keyHintLabel="rlɹʀʁɺⱱ" />
+        <Key latin:keySpec="w" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʍ,ʋ" latin:keyHintLabel="ʍʋ" />
+        <Key latin:keySpec="j" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʝ,ʎ" latin:keyHintLabel="ʝʎ" />
         <Key latin:keySpec="ʲ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʰ" latin:keyHintLabel="ʰ" />
         <Key latin:keySpec="ʷ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ˠ" latin:keyHintLabel="ˠ" />
-        <Key latin:keySpec="ɰ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɣ" latin:keyHintLabel="ɣ" />
+        <Key latin:keySpec="ɰ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɣ,ʟ" latin:keyHintLabel="ɣʟ" />
         <Key latin:keySpec="ɥ" latin:keyLabelFlags="preserveCase" latin:moreKeys="y" latin:keyHintLabel="y" />
         <Key latin:keySpec="." latin:keyLabelFlags="preserveCase" />
 </merge>

@@ -3,7 +3,8 @@
 ![IPAキーボード改 icon](icon/icon.png)
 
 An Android keyboard for typing IPA (the International Phonetic Alphabet),
-arranged for Japanese first. Free for everyone, everywhere —
+arranged for Japanese first, and covering the full IPA chart
+(two symbol pages plus long-press neighbours). Free for everyone, everywhere —
 download it from Releases and use it as you like.
 
 It started with a video about runes. The presenter was explaining how the
@@ -83,7 +84,7 @@ copyright notices in the source. See [NOTICE](NOTICE).
 
 ## 日本語
 
-IPA（国際音声記号）を打つための Android キーボードで、配列は日本語優先です。
+IPA（国際音声記号）を打つための Android キーボードで、配列は日本語優先で、記号ページ2枚＋長押し近傍でIPA表の全記号を網羅しています。
 全世界に無料配布しています。Releases からダウンロードして自由に使ってください。
 
 きっかけはルーン文字の解説動画でした。解説者が文字の発音を説明していて、

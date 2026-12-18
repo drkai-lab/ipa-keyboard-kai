@@ -13,7 +13,7 @@
 <KeyboardLayoutSet xmlns:latin="http://schemas.android.com/apk/res-auto">
     <Element latin:elementName="alphabet" latin:elementKeyboard="@xml/kbd_ipa" />
     <Element latin:elementName="symbols" latin:elementKeyboard="@xml/kbd_ipa_symbols" />
-    <Element latin:elementName="symbolsShifted" latin:elementKeyboard="@xml/kbd_symbols_shift" />
+    <Element latin:elementName="symbolsShifted" latin:elementKeyboard="@xml/kbd_ipa_symbols2" />
     <Element latin:elementName="phone" latin:elementKeyboard="@xml/kbd_phone" />
     <Element latin:elementName="phoneSymbols" latin:elementKeyboard="@xml/kbd_phone_symbols" />
     <Element latin:elementName="number" latin:elementKeyboard="@xml/kbd_number" />

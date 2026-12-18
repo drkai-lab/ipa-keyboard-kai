@@ -14,11 +14,11 @@
         <Key latin:keySpec="ɸ" latin:keyLabelFlags="preserveCase" latin:moreKeys="β,f,v" latin:keyHintLabel="βfv" />
         <Key latin:keySpec="s" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʃ,ʒ,θ" latin:keyHintLabel="ʃʒθ" />
         <Key latin:keySpec="z" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʒ,ð" latin:keyHintLabel="ʒð" />
-        <Key latin:keySpec="ɕ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʑ,ʃ" latin:keyHintLabel="ʑʃ" />
+        <Key latin:keySpec="ɕ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʑ,ʃ,ɧ" latin:keyHintLabel="ʑʃɧ" />
         <Key latin:keySpec="ʑ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʒ" latin:keyHintLabel="ʒ" />
         <Key latin:keySpec="tɕ|tɕ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʧ" latin:keyHintLabel="ʧ" />
         <Key latin:keySpec="dʑ|dʑ" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʤ" latin:keyHintLabel="ʤ" />
         <Key latin:keySpec="ts|ts" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʦ" latin:keyHintLabel="ʦ" />
         <Key latin:keySpec="dz|dz" latin:keyLabelFlags="preserveCase" latin:moreKeys="ʣ" latin:keyHintLabel="ʣ" />
-        <Key latin:keySpec="h" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɦ,ç,x" latin:keyHintLabel="ɦçx" />
+        <Key latin:keySpec="h" latin:keyLabelFlags="preserveCase" latin:moreKeys="ɦ,ç,x,ʜ,ħ" latin:keyHintLabel="ɦçxʜħ" />
 </merge>
